@@ -1,4 +1,4 @@
-const CACHE = 'runcoach-v1';
+const CACHE = 'runcoach-v2';
 const ASSETS = [
   './',
   './index.html',
