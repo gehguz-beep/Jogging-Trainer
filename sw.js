@@ -1,12 +1,11 @@
-const CACHE = 'runcoach-v2';
+const CACHE = 'runcoach-v3';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
   './app.js',
   './manifest.json',
-  './icon.svg',
-  'https://cloudflare.com'
+  './icon.svg'
 ];
 
 self.addEventListener('install', e => {
