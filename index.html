@@ -6,70 +6,67 @@
   <meta name="theme-color" content="#0b0f14">
   <title>RunCoach</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/svg+xml" href="icon.svg">
-  <link rel="apple-touch-icon" href="icon.svg">
   <style>
     :root{--bg:#0b0f14;--fg:#f4f7fa;--ac:#00e676;--card:#171f29;--line:#2d3b4a;--mute:#9db0c3;--bad:#ff5252;color-scheme:dark}
     *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
     html,body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.4 system-ui,Roboto,sans-serif}
-    body{display:flex;flex-direction:column;min-height:100dvh;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
-    header{display:flex;justify-content:space-between;align-items:center;padding:12px 0}
+    body{display:flex;flex-direction:column;min-height:100dvh;padding:16px}
+    header{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px}
     h1{margin:0;font-size:1.6rem;color:var(--ac)}
     main{flex:1;display:flex;flex-direction:column}
     .view{display:flex;flex-direction:column;gap:14px;padding-bottom:24px}
     .hidden{display:none!important}
-    button{font:inherit;font-size:1.3rem;font-weight:800;min-height:88px;padding:18px;border:0;border-radius:20px;background:var(--ac);color:#04140a;cursor:pointer}
-    button:active{transform:scale(.97);filter:brightness(.85)}
+    button{font:inherit;font-size:1.3rem;font-weight:800;min-height:84px;padding:18px;border:0;border-radius:20px;background:var(--ac);color:#04140a}
+    button:active{transform:scale(.97);opacity:.85}
     button.alt{background:var(--card);color:var(--fg);border:2px solid var(--line);min-height:64px}
-    button.small{min-height:52px;padding:8px 18px;font-size:1rem;border-radius:14px;background:var(--bad);color:#fff}
+    button.small{min-height:48px;padding:8px 16px;font-size:1rem;border-radius:14px;background:var(--bad);color:#fff}
     label{display:flex;flex-direction:column;gap:6px;color:var(--mute);font-size:.95rem}
     select{font:inherit;font-size:1.2rem;padding:16px;border-radius:14px;background:var(--card);color:var(--fg);border:2px solid var(--line)}
     .note,#hint{color:var(--mute);text-align:center;font-size:.95rem}
-    #status{display:flex;align-items:center;justify-content:center;text-align:center;min-height:150px;padding:20px;background:var(--card);border:2px solid var(--line);border-radius:20px;font-size:1.5rem;font-weight:700}
+    #status{display:flex;align-items:center;justify-content:center;text-align:center;min-height:140px;padding:20px;background:var(--card);border:2px solid var(--line);border-radius:20px;font-size:1.4rem;font-weight:700}
     #mic{text-align:center;padding:14px;border-radius:14px;background:var(--card);color:var(--mute);font-weight:700}
-    #mic.on{background:var(--ac);color:#04140a;animation:p 1.2s infinite}
-    @keyframes p{50%{opacity:.65}}
-    #radar{width:100%;max-width:420px;align-self:center;background:#0e151d;border:2px solid var(--line);border-radius:50%}
+    #mic.on{background:var(--ac);color:#04140a}
+    #radar{width:100%;max-width:360px;align-self:center;background:#0e151d;border:2px solid var(--line);border-radius:50%}
     #log{display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:#8296a9}
   </style>
 </head>
 <body>
   <header>
-    <h1>RunCoach v2</h1>
-    <button id="stop" class="small hidden">■ STOPP</button>
+    <h1>RunCoach LIVE</h1>
+    <button id="stop" class="small hidden" onclick="stopAll()">■ STOPP</button>
   </header>
 
   <main>
     <section id="menu" class="view">
-      <button onclick="show('school')">🎓 Schul-Trainer</button>
-      <button onclick="show('chess')">♞ Blindschach-Studio</button>
-      <button onclick="show('hunt')">🏃 Manhunt</button>
+      <button onclick="openView('school')">🎓 Schul-Trainer</button>
+      <button onclick="openView('chess')">♞ Blindschach-Studio</button>
+      <button onclick="openView('hunt')">🏃 Manhunt</button>
       <p class="note">Kopfhörer auf, Handy in die Tasche: Gestartet wird per Tippen, danach läuft alles per Sprache.</p>
     </section>
 
     <section id="school" class="view hidden">
-      <label>Klassenstufe <select id="s-grade"></select></label>
-      <label>Fach <select id="s-subj"></select></label>
+      <label>Klassenstufe <select id="s-grade"><option>7</option><option>8</option><option selected>9</option><option>10</option><option>11</option><option>12</option></select></label>
+      <label>Fach <select id="s-subj" onchange="updateTopics()"><option>Geschichte</option><option>Biologie</option><option>Englisch</option></select></label>
       <label>Thema <select id="s-topic"></select></label>
-      <button id="s-go">▶ Training starten</button>
-      <button class="alt" onclick="show('menu')">← Zurück</button>
+      <button onclick="startSchool()">▶ Training starten</button>
+      <button class="alt" onclick="openView('menu')">← Zurück</button>
     </section>
 
     <section id="chess" class="view hidden">
-      <button id="c-open">📖 Eröffnungs-Trainer</button>
-      <button id="c-puz">🧩 Taktik-Aufgaben</button>
-      <label>KI-Stärke (freie Partie) <select id="c-lvl"></select></label>
-      <button id="c-free">♟ Freie Partie gegen KI</button>
-      <button class="alt" onclick="show('menu')">← Zurück</button>
+      <button onclick="startOpenings()">📖 Eröffnungs-Trainer</button>
+      <button onclick="startPuzzles()">🧩 Taktik-Aufgaben</button>
+      <label>KI-Stärke <select id="c-lvl"><option>Leicht</option><option selected>Mittel</option><option>Schwer</option></select></label>
+      <button onclick="startFreeGame()">♟ Freie Partie gegen KI</button>
+      <button class="alt" onclick="openView('menu')">← Zurück</button>
     </section>
 
     <section id="hunt" class="view hidden">
-      <label>Spieldauer <select id="h-dur"></select></label>
-      <label>Anzahl Hunter <select id="h-n"></select></label>
-      <label>Geschwindigkeit der Hunter <select id="h-v"></select></label>
-      <label>Start-Abstand <select id="h-d"></select></label>
-      <button id="h-go">▶ Jagd starten</button>
-      <button class="alt" onclick="show('menu')">← Zurück</button>
+      <label>Spieldauer <select id="h-dur"><option value="10">10 Minuten</option><option value="15">15 Minuten</option><option value="30" selected>30 Minuten</option><option value="45">45 Minuten</option><option value="60">60 Minuten</option></select></label>
+      <label>Anzahl Hunter <select id="h-n"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+      <label>Geschwindigkeit <select id="h-v"><option value="1.4">Spaziergänger (5 km/h)</option><option value="2.6" selected>Jogger (9 km/h)</option><option value="3.6">Sprinter (13 km/h)</option></select></label>
+      <label>Start-Abstand <select id="h-d"><option value="150">150 Meter</option><option value="300" selected>300 Meter</option><option value="500">500 Meter</option></select></label>
+      <button onclick="startHunt()">▶ Jagd starten</button>
+      <button class="alt" onclick="openView('menu')">← Zurück</button>
     </section>
 
     <section id="live" class="view hidden">
@@ -82,6 +79,106 @@
   </main>
 
   <script src="https://cloudflare.com"></script>
-  <script src="app.js?v=2"></script>
-</body>
-</html>
+  <script>
+    var tok = 0, wl = null, watchId = null, tmr = null, speaking = 0, rec = null;
+    function $(id) { return document.getElementById(id); }
+    function sleep(ms) { return new Promise(function(r) { setTimeout(r, ms); }); }
+    function setStatus(t) { $('status').textContent = t; }
+    function logMsg(t) {
+      var d = $('log');
+      d.insertAdjacentHTML('afterbegin', '<div>' + t + '</div>');
+      while (d.children.length > 6) d.lastChild.remove();
+    }
+    function setMic(on) {
+      $('mic').classList.toggle('on', !!on);
+      $('mic').textContent = on ? '🎤 Ich höre zu …' : '🔇 Pause';
+    }
+    function openView(id) {
+      var views = document.querySelectorAll('.view');
+      for (var i = 0; i < views.length; i++) {
+        views[i].classList.toggle('hidden', views[i].id !== id);
+      }
+      $('stop').classList.toggle('hidden', id !== 'live');
+    }
+
+    var DATA = {
+      Geschichte: {
+        'Industrielle Revolution': [
+          ['Welche Erfindung von James Watt trieb im 18. Jahrhundert die ersten Fabriken an?', 'Die Dampfmaschine.', ['dampf']],
+          ['In welchem Land begann die Industrielle Revolution?', 'In England bzw. Großbritannien.', ['england', 'britannien']],
+          ['Wie nennt man die neue Klasse der Fabrikarbeiter im 19. Jahrhundert?', 'Das Proletariat oder Arbeiterklasse.', ['proletar', 'arbeiter']],
+          ['Nenne eine Folge der Industrialisierung für die Städte.', 'Landflucht, schnelles Städtewachstum und Wohnungsnot.', ['landflucht', 'wachstum', 'wohnung', 'elend', 'verschmutz']],
+          ['Welche Bedeutung hatte die Eisenbahn?', 'Schneller Transport von Waren, Rohstoffen und Menschen.', ['transport', 'waren', 'rohstoff', 'verkehr']]
+        ]
+      },
+      Biologie: {
+        'Zelle und Genetik': [
+          ['In welchem Zellorganell findet die Zellatmung statt?', 'In den Mitochondrien.', ['mitochondri']],
+          ['Welches Zellorganell enthält die Erbinformation?', 'Der Zellkern.', ['zellkern', 'kern']],
+          ['Welche Ausgangsstoffe braucht die Fotosynthese?', 'Kohlenstoffdioxid, Wasser und Licht.', ['kohlenstoff', 'kohlendioxid', 'co2', 'wasser', 'licht']],
+          ['Woraus bestehen Chromosomen?', 'Aus DNA und Proteinen.', ['dna', 'dns', 'erbgut']],
+          ['Wie viele Chromosomen hat eine menschliche Körperzelle?', '46 Chromosomen.', ['46', 'sechsundvierzig']]
+        ]
+      },
+      Englisch: {
+        'Grammatik und Vokabeln': [
+          ['Welche Zeitform ist: I have lived here for ten years?', 'Present Perfect.', ['perfect']],
+          ['What is the past participle of to go?', 'Gone.', ['gone'], 'en-US'],
+          ['How do you say Umwelt in English?', 'Environment.', ['environment'], 'en-US'],
+          ['What is the superlative of good?', 'Best.', ['best'], 'en-US'],
+          ['Translate: Ich bin gestern ins Kino gegangen.', 'I went to the cinema yesterday.', ['went', 'cinema', 'movies'], 'en-US']
+        ]
+      }
+    };
+
+    function updateTopics() {
+      var s = $('s-subj').value;
+      var topics = Object.keys(DATA[s]);
+      $('s-topic').innerHTML = topics.map(function(t) { return '<option>' + t + '</option>'; }).join('');
+    }
+    updateTopics();
+
+    function say(txt) {
+      var tk = tok;
+      logMsg('🔊 ' + txt);
+      setStatus(txt);
+      return new Promise(function(res) {
+        if (!window.speechSynthesis) return res();
+        speaking++;
+        try { if (rec) rec.abort(); } catch (e) {}
+        var u = new SpeechSynthesisUtterance(txt);
+        u.lang = 'de-DE';
+        u.rate = 1.05;
+        var done = false;
+        function finish() {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          speaking = Math.max(0, speaking - 1);
+          res();
+        }
+        var timer = setTimeout(finish, txt.length * 110 + 2500);
+        u.onend = finish;
+        u.onerror = finish;
+        speechSynthesis.speak(u);
+      });
+    }
+
+    async function listen(lang) {
+      while (speaking > 0) await sleep(150);
+      var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        setStatus('Spracherkennung wird von diesem Browser nicht unterstützt.');
+        await sleep(3000);
+        return [];
+      }
+      return new Promise(function(res) {
+        var r = new SR();
+        rec = r;
+        r.lang = lang || 'de-DE';
+        r.maxAlternatives = 3;
+        var out = [];
+        r.onresult = function(e) {
+          out = Array.from(e.results[0]).map(function(a) { return a.transcript.toLowerCase(); });
+        };
+        r.onerror = function(e) {
