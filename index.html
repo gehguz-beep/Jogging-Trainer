@@ -1,58 +1,70 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0f14">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
-<title>RunCoach</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0f14">
+  <title>RunCoach</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><h1>RunCoach</h1><button id="stop" class="small hidden">■ STOPP</button></header>
-<main>
-  <section id="menu" class="view">
-    <button data-go="school">🎓 Schul-Trainer</button>
-    <button data-go="chess">♞ Blindschach-Studio</button>
-    <button data-go="hunt">🏃 Manhunt</button>
-    <p class="note">Kopfhörer auf, Handy in die Tasche: Gestartet wird per Tippen, danach läuft alles per Sprache.</p>
-  </section>
+  <header>
+    <h1>RunCoach</h1>
+    <button id="stop" class="small hidden">■ STOPP</button>
+  </header>
 
-  <section id="school" class="view hidden">
-    <label>Klassenstufe<select id="s-grade"></select></label>
-    <label>Fach<select id="s-subj"></select></label>
-    <label>Thema<select id="s-topic"></select></label>
-    <button id="s-go">▶ Training starten</button>
-    <button class="alt" data-go="menu">← Zurück</button>
-  </section>
+  <main>
+    <!-- Hauptmenü -->
+    <section id="menu" class="view">
+      <button data-go="school">🎓 Schul-Trainer</button>
+      <button data-go="chess">♞ Blindschach-Studio</button>
+      <button data-go="hunt">🏃 Manhunt</button>
+      <p class="note">Kopfhörer auf, Handy in die Tasche: Gestartet wird per Tippen, danach läuft alles per Sprache.</p>
+    </section>
 
-  <section id="chess" class="view hidden">
-    <label>KI-Stärke (freie Partie)<select id="c-lvl"></select></label>
-    <button id="c-open">📖 Eröffnungs-Trainer</button>
-    <button id="c-puz">🧩 Taktik-Aufgaben</button>
-    <button id="c-free">♟ Freie Partie gegen KI</button>
-    <button class="alt" data-go="menu">← Zurück</button>
-  </section>
+    <!-- Schul-Trainer -->
+    <section id="school" class="view hidden">
+      <label>Klassenstufe <select id="s-grade"></select></label>
+      <label>Fach <select id="s-subj"></select></label>
+      <label>Thema <select id="s-topic"></select></label>
+      <button id="s-go">▶ Training starten</button>
+      <button class="alt" data-go="menu">← Zurück</button>
+    </section>
 
-  <section id="hunt" class="view hidden">
-    <label>Spieldauer<select id="h-dur"></select></label>
-    <label>Anzahl Hunter<select id="h-n"></select></label>
-    <label>Geschwindigkeit der Hunter<select id="h-v"></select></label>
-    <label>Start-Abstand<select id="h-d"></select></label>
-    <button id="h-go">▶ Jagd starten</button>
-    <button class="alt" data-go="menu">← Zurück</button>
-  </section>
+    <!-- Blindschach-Studio -->
+    <section id="chess" class="view hidden">
+      <button id="c-open">📖 Eröffnungs-Trainer</button>
+      <button id="c-puz">🧩 Taktik-Aufgaben</button>
+      <label>KI-Stärke (freie Partie) <select id="c-lvl"></select></label>
+      <button id="c-free">♟ Freie Partie gegen KI</button>
+      <button class="alt" data-go="menu">← Zurück</button>
+    </section>
 
-  <section id="live" class="view hidden">
-    <div id="status">…</div>
-    <div id="mic">🔇 Pause</div>
-    <canvas id="radar" width="360" height="360" class="hidden"></canvas>
-    <div id="hint"></div>
-    <div id="log"></div>
-  </section>
-</main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js" crossorigin="anonymous"></script>
-<script src="app.js"></script>
+    <!-- Manhunt -->
+    <section id="hunt" class="view hidden">
+      <label>Spieldauer <select id="h-dur"></select></label>
+      <label>Anzahl Hunter <select id="h-n"></select></label>
+      <label>Geschwindigkeit der Hunter <select id="h-v"></select></label>
+      <label>Start-Abstand <select id="h-d"></select></label>
+      <button id="h-go">▶ Jagd starten</button>
+      <button class="alt" data-go="menu">← Zurück</button>
+    </section>
+
+    <!-- Live Audio/GPS Ansicht -->
+    <section id="live" class="view hidden">
+      <div id="status">Bereit …</div>
+      <div id="mic">🔇 Pause</div>
+      <canvas id="radar" width="360" height="360" class="hidden"></canvas>
+      <div id="hint"></div>
+      <div id="log"></div>
+    </section>
+  </main>
+
+  <!-- Wichtig: Skripte ganz am Ende laden, damit alle Buttons schon da sind -->
+  <script src="https://cloudflare.com"></script>
+  <script src="app.js"></script>
 </body>
 </html>
